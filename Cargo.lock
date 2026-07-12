@@ -16,9 +16,10 @@ checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
 
 [[package]]
 name = "browser-kit"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "base64",
+ "ddd",
  "flate2",
  "js-sys",
  "wasm-bindgen",
@@ -45,6 +46,11 @@ checksum = "9481c1c90cbf2ac953f07c8d4a58aa3945c425b7185c9154d67a65e4230da511"
 dependencies = [
  "cfg-if",
 ]
+
+[[package]]
+name = "ddd"
+version = "0.2.0"
+source = "git+https://github.com/clemenscodes/ddd?tag=v0.2.0#30aa81c432476c169405048a84c51e4be0ba5974"
 
 [[package]]
 name = "flate2"
