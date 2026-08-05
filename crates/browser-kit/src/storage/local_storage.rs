@@ -8,7 +8,9 @@ pub struct LocalStorage {
 
 impl LocalStorage {
     pub const fn new(key: &'static str) -> Self {
-        Self { key }
+        Self {
+            key,
+        }
     }
 
     pub fn key(&self) -> &'static str {

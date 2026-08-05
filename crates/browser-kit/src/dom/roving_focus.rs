@@ -67,9 +67,8 @@ impl RovingFocus {
                 return;
             }
             let active_element = document.active_element();
-            let active_value: Option<JsValue> = active_element
-                .as_ref()
-                .map(|element| element.clone().into());
+            let active_value: Option<JsValue> =
+                active_element.as_ref().map(|element| element.clone().into());
             let current_index = active_value.as_ref().and_then(|active_js| {
                 focusable_elements.iter().position(|focusable_element| {
                     <web_sys::HtmlElement as AsRef<JsValue>>::as_ref(focusable_element) == active_js

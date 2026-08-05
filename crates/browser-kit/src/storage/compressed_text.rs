@@ -22,9 +22,7 @@ impl CompressedText {
     }
 
     pub fn decode(encoded: &str) -> Option<String> {
-        let compressed_bytes = base64::engine::general_purpose::STANDARD
-            .decode(encoded)
-            .ok()?;
+        let compressed_bytes = base64::engine::general_purpose::STANDARD.decode(encoded).ok()?;
         let mut decoder = DeflateDecoder::new(compressed_bytes.as_slice());
         let mut decompressed = String::new();
         decoder.read_to_string(&mut decompressed).ok()?;
