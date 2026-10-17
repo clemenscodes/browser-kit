@@ -10,13 +10,13 @@ description = "Framework-agnostic browser-platform primitives for Rust web apps:
 path = "src/lib.rs"
 
 [dependencies]
-flate2 = "1.1.9"
-base64 = "0.22.1"
-ddd = { git = "https://github.com/clemenscodes/ddd", tag = "v0.2.0" }
+flate2 = "1.1.10"
+base64 = "0.23.1"
+ddd = { git = "https://github.com/clemenscodes/ddd", tag = "v0.4.0" }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-wasm-bindgen = "0.2.126"
-js-sys = "0.3.103"
+wasm-bindgen = "0.2.129"
+js-sys = "0.3.106"
 web-sys = { version = "0.3", features = [
   "Window",
   "Storage",

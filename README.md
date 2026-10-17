@@ -7,5 +7,5 @@ crate builds and tests on the host target.
 ## Usage
 
 ```toml
-browser-kit = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.1.0" }
+browser-kit = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.3.0" }
 ```
