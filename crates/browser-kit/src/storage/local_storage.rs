@@ -1,6 +1,7 @@
 /// A single `localStorage` key, read and written as a `String`. On a non-wasm
-/// target (native `cargo test`) `get` yields `None` and `set` is a no-op, so a
-/// consumer's persistence layer compiles and tests without a browser.
+/// target (native `cargo test`) `get` yields `None` and `set` and `remove` are
+/// no-ops, so a consumer's persistence layer compiles and tests without a
+/// browser.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct LocalStorage {
     key: &'static str,
@@ -41,6 +42,16 @@ impl LocalStorage {
         #[cfg(not(target_arch = "wasm32"))]
         {
             let _ = value;
+        }
+    }
+
+    pub fn remove(&self) {
+        #[cfg(target_arch = "wasm32")]
+        {
+            let stored = web_sys::window().and_then(|window| window.local_storage().ok().flatten());
+            if let Some(storage) = stored {
+                let _ = storage.remove_item(self.key);
+            }
         }
     }
 }
