@@ -1,0 +1,19 @@
+[languages]
+js-sys = ["of1"]
+web-sys = [
+  "active_element",
+  "focus",
+  "get_element_by_id",
+  "HtmlAnchorElement",
+  "id",
+  "new_with_str_sequence_and_options",
+  "Node",
+  "NodeList",
+  "remove_item",
+  "revoke_object_url",
+  "set_download",
+  "set_href",
+  "set_type",
+  "tab_index",
+  "value",
+]

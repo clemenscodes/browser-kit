@@ -1,0 +1,25 @@
+[package]
+name = "browser_infrastructure_focus_area_document"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The focus area over the document of the page."
+
+[lib]
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+browser_application.workspace = true
+browser_core_exception.workspace = true
+browser_core_focus_ring.workspace = true
+domain_driven_design_core.workspace = true
+wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = ["Document", "Element", "HtmlElement", "Node", "NodeList", "Window"] }
+
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+js-sys.workspace = true
+wasm-bindgen-test.workspace = true

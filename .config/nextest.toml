@@ -1,0 +1,21 @@
+[profile.default]
+default-filter = """
+not (
+  package(=browser_infrastructure_downloader_blob)
+  | package(=browser_infrastructure_entry_store_local_storage)
+  | package(=browser_infrastructure_file_picker_input_element)
+  | package(=browser_infrastructure_focus_area_document)
+)
+"""
+
+[profile.debug]
+fail-fast = true
+failure-output = "immediate"
+status-level = "pass"
+slow-timeout = { period = "20s", terminate-after = 1 }
+
+[profile.release]
+fail-fast = false
+failure-output = "immediate-final"
+status-level = "all"
+slow-timeout = { period = "20s", terminate-after = 1 }

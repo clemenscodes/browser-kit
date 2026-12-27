@@ -1,30 +1,52 @@
 [workspace]
-resolver = "2"
+resolver = "3"
 members = [
-  "crates/browser-kit",
-  "crates/stack/domain_driven_design/adapter/repository/memory",
-  "crates/stack/domain_driven_design/core",
+  "crates/browser/application",
+  "crates/browser/core/entry",
+  "crates/browser/core/exception",
+  "crates/browser/core/file",
+  "crates/browser/core/focus_ring",
+  "crates/browser/infrastructure/downloader/blob",
+  "crates/browser/infrastructure/entry_store/deflate",
+  "crates/browser/infrastructure/entry_store/local_storage",
+  "crates/browser/infrastructure/file_picker/input_element",
+  "crates/browser/infrastructure/focus_area/document",
+  "gates",
 ]
 
 [workspace.package]
-authors = ["clemenscodes"]
+version = "0.4.0"
 edition = "2024"
-license = "MIT"
-version = "0.3.1"
 publish = false
+license = "MIT"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
 
+[workspace.lints.clippy]
+
+[workspace.metadata.crane]
+name = "browser_kit"
+
 [workspace.dependencies]
-stack_domain_driven_design_adapter_repository_memory = { path = "crates/stack/domain_driven_design/adapter/repository/memory" }
-stack_domain_driven_design_core = { path = "crates/stack/domain_driven_design/core" }
-tokio = { version = "=1.54.1", default-features = false, features = ["rt", "sync"] }
-wasm-bindgen-futures = "=0.4.80"
+rust_harness_gates = { git = "https://github.com/clemenscodes/rust-harness-gates" }
+domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
+browser_application = { path = "crates/browser/application" }
+browser_core_entry = { path = "crates/browser/core/entry" }
+browser_core_exception = { path = "crates/browser/core/exception" }
+browser_core_file = { path = "crates/browser/core/file" }
+browser_core_focus_ring = { path = "crates/browser/core/focus_ring" }
+browser_infrastructure_downloader_blob = { path = "crates/browser/infrastructure/downloader/blob" }
+browser_infrastructure_entry_store_deflate = { path = "crates/browser/infrastructure/entry_store/deflate" }
+browser_infrastructure_entry_store_local_storage = { path = "crates/browser/infrastructure/entry_store/local_storage" }
+browser_infrastructure_file_picker_input_element = { path = "crates/browser/infrastructure/file_picker/input_element" }
+browser_infrastructure_focus_area_document = { path = "crates/browser/infrastructure/focus_area/document" }
+base64 = "=0.23.1"
+flate2 = "=1.1.10"
+js-sys = "=0.3.107"
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-test = "=0.3.80"
+web-sys = "=0.3.107"
 
 [profile.release]
-codegen-units = 16
-opt-level = 3
-lto = false
-panic = 'unwind'
-strip = "symbols"
+codegen-units = 1

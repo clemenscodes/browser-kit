@@ -1,0 +1,11 @@
+$schema: '../../../../../.moon/cache/schemas/project.json'
+
+id: 'browser_infrastructure_entry_store_deflate'
+language: 'rust'
+stack: 'frontend'
+layer: 'library'
+tags: ['crate', 'browser', 'infrastructure']
+
+dependsOn:
+  - 'browser_application'
+  - 'browser_core_entry'

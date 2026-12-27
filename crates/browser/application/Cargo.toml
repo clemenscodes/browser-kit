@@ -1,0 +1,22 @@
+[package]
+name = "browser_application"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The use cases of a page in the browser: storage, download, file picker, focus and frame."
+
+[lib]
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[features]
+fixture = []
+
+[dependencies]
+browser_core_entry.workspace = true
+browser_core_file.workspace = true
+browser_core_focus_ring.workspace = true
+domain_driven_design_core.workspace = true

@@ -1,0 +1,18 @@
+$schema: '../../../../../.moon/cache/schemas/project.json'
+
+id: 'browser_infrastructure_entry_store_local_storage'
+language: 'rust'
+stack: 'frontend'
+layer: 'library'
+tags: ['crate', 'browser', 'infrastructure', 'browser_test']
+
+dependsOn:
+  - 'browser_application'
+  - 'browser_core_entry'
+  - 'browser_core_exception'
+
+tasks:
+  cargo/crate:
+    command: 'cargo test --release --locked --tests --package $project'
+    options:
+      mergeArgs: 'replace'

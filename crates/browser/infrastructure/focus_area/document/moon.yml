@@ -1,0 +1,18 @@
+$schema: '../../../../../.moon/cache/schemas/project.json'
+
+id: 'browser_infrastructure_focus_area_document'
+language: 'rust'
+stack: 'frontend'
+layer: 'library'
+tags: ['crate', 'browser', 'infrastructure', 'browser_test']
+
+dependsOn:
+  - 'browser_application'
+  - 'browser_core_exception'
+  - 'browser_core_focus_ring'
+
+tasks:
+  cargo/crate:
+    command: 'cargo test --release --locked --tests --package $project'
+    options:
+      mergeArgs: 'replace'

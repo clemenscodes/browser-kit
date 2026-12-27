@@ -1,0 +1,12 @@
+$schema: '../../../.moon/cache/schemas/project.json'
+
+id: 'browser_application'
+language: 'rust'
+stack: 'frontend'
+layer: 'library'
+tags: ['crate', 'browser', 'application']
+
+dependsOn:
+  - 'browser_core_entry'
+  - 'browser_core_file'
+  - 'browser_core_focus_ring'
