@@ -11,7 +11,6 @@ members = [
   "crates/browser/infrastructure/entry_store/local_storage",
   "crates/browser/infrastructure/file_picker/input_element",
   "crates/browser/infrastructure/focus_area/document",
-  "gates",
 ]
 
 [workspace.package]
@@ -29,7 +28,6 @@ unsafe_code = "forbid"
 name = "browser_kit"
 
 [workspace.dependencies]
-rust_harness_gates = { git = "https://github.com/clemenscodes/rust-harness-gates" }
 domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
 browser_application = { path = "crates/browser/application" }
 browser_core_entry = { path = "crates/browser/core/entry" }

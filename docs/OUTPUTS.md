@@ -10,7 +10,6 @@ that do not state the same thing. A row whose name contains `<crate>` is a row f
 | `coverage-<crate>` | check | the regions of the crate its tests reach |
 | `gates` | check | every gate that judges the tree |
 | `licenses` | check | the license of every crate against the list of `deny.toml` |
-| `gates` | package | the program that judges the tree, the coverage and the message of a commit |
 | `default` | shell | the dev shell `browser_kit` |
 | `formatter` | formatter | the formatter of `nix fmt` |
 
