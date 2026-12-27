@@ -138,7 +138,7 @@ dependencies = [
 
 [[package]]
 name = "browser_application"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "browser_core_entry",
  "browser_core_file",
@@ -148,35 +148,35 @@ dependencies = [
 
 [[package]]
 name = "browser_core_entry"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "domain_driven_design_core",
 ]
 
 [[package]]
 name = "browser_core_exception"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "domain_driven_design_core",
 ]
 
 [[package]]
 name = "browser_core_file"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "domain_driven_design_core",
 ]
 
 [[package]]
 name = "browser_core_focus_ring"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "domain_driven_design_core",
 ]
 
 [[package]]
 name = "browser_infrastructure_downloader_blob"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "browser_application",
  "browser_core_exception",
@@ -190,7 +190,7 @@ dependencies = [
 
 [[package]]
 name = "browser_infrastructure_entry_store_deflate"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "base64",
  "browser_application",
@@ -201,7 +201,7 @@ dependencies = [
 
 [[package]]
 name = "browser_infrastructure_entry_store_local_storage"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "browser_application",
  "browser_core_entry",
@@ -214,7 +214,7 @@ dependencies = [
 
 [[package]]
 name = "browser_infrastructure_file_picker_input_element"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "browser_application",
  "domain_driven_design_core",
@@ -226,7 +226,7 @@ dependencies = [
 
 [[package]]
 name = "browser_infrastructure_focus_area_document"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "browser_application",
  "browser_core_exception",
@@ -382,9 +382,9 @@ checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
 
 [[package]]
 name = "flate2"
-version = "1.1.10"
+version = "1.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6e634e2e0ebac1ee034020da1ca582e17ffe4e0f5e985823721e168928136dcb"
+checksum = "626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4"
 dependencies = [
  "crc32fast",
  "miniz_oxide",
@@ -417,7 +417,7 @@ dependencies = [
 
 [[package]]
 name = "gates"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "rust_harness_gates",
 ]

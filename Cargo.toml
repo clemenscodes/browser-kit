@@ -15,7 +15,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.4.0"
+version = "0.4.1"
 edition = "2024"
 publish = false
 license = "MIT"
@@ -42,7 +42,7 @@ browser_infrastructure_entry_store_local_storage = { path = "crates/browser/infr
 browser_infrastructure_file_picker_input_element = { path = "crates/browser/infrastructure/file_picker/input_element" }
 browser_infrastructure_focus_area_document = { path = "crates/browser/infrastructure/focus_area/document" }
 base64 = "=0.23.1"
-flate2 = "=1.1.10"
+flate2 = "=1.1.11"
 js-sys = "=0.3.107"
 wasm-bindgen = "=0.2.130"
 wasm-bindgen-test = "=0.3.80"

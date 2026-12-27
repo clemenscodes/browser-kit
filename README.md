@@ -19,11 +19,11 @@ The crates under `crates/browser/core` are the domain, which the application and
 
 ```toml
 [dependencies]
-browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
+browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-browser_infrastructure_entry_store_deflate = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
-browser_infrastructure_entry_store_local_storage = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.0" }
+browser_infrastructure_entry_store_deflate = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
+browser_infrastructure_entry_store_local_storage = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
 ```
 
 A program composes a use case from its adapters:
