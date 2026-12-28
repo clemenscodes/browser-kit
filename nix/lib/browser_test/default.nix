@@ -9,6 +9,9 @@
   writeText,
 }:
 let
+  testRunner = wasm-bindgen-cli.overrideAttrs (previous: {
+    patches = (previous.patches or [ ]) ++ [ ./synchronous_profile.patch ];
+  });
   capabilities = {
     "goog:chromeOptions" = {
       binary = lib.getExe chromium;
@@ -20,7 +23,7 @@ in
   tools = [ llvmPackages_22.clang-unwrapped ];
   environment = {
     CARGO_BUILD_TARGET = "wasm32-unknown-unknown";
-    CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER = lib.getExe' wasm-bindgen-cli "wasm-bindgen-test-runner";
+    CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER = lib.getExe' testRunner "wasm-bindgen-test-runner";
     CHROMEDRIVER = lib.getExe chromedriver;
     FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ dejavu_fonts ]; };
     WASM_BINDGEN_TEST_TIMEOUT = "300";
