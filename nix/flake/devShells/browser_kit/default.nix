@@ -17,7 +17,6 @@
   rustToolchain,
   shellcheck,
   statix,
-  test-processes,
 }:
 mkShellNoCC {
   name = "browser_kit";
@@ -51,7 +50,7 @@ mkShellNoCC {
   BROWSER_COVERAGE_ARCHIVER = browserTest.coverageEnvironment.AR_wasm32_unknown_unknown;
   BROWSER_COVERAGE_COMPILER_FLAGS = browserTest.coverageEnvironment.CFLAGS_wasm32_unknown_unknown;
 
-  NATIVE_TEST_RUNNER = "${test-processes}/bin/test-processes";
+  NATIVE_TEST_RUNNER = "${gates}/bin/gates test";
 
   shellHook = ''
     git config hook.commit_gate.event commit-msg

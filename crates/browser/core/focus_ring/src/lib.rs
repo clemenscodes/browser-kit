@@ -1,3 +1,7 @@
+#![no_std]
+
+extern crate alloc;
+
 pub mod direction;
 pub mod element;
 
@@ -5,9 +9,10 @@ mod error;
 
 pub use error::FocusRingError;
 
+use alloc::vec::Vec;
 use direction::FocusDirection;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use element::RingElement;
 use element::focus_presence::FocusPresence;
 use element::tab_index::TabIndex;

@@ -1,12 +1,13 @@
 pub mod downloader;
+pub mod file;
 
 mod request;
 
 pub use request::DownloadRequest;
 
-use domain_driven_design_core::application_service::ApplicationService;
-use domain_driven_design_core::command::SynchronousCommandHandler;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::application_service::ApplicationService;
+use domain_driven_design_application::command::SynchronousCommandHandler;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use downloader::Downloader;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -40,13 +41,13 @@ impl<DownloaderType: Downloader> SynchronousCommandHandler<DownloadRequest>
 #[cfg(test)]
 mod tests {
     use super::*;
-    use browser_core_file::media_type::MediaType;
+    use crate::download::file::media_type::MediaType;
 
     mod fixture {
-        use browser_core_file::File;
-        use domain_driven_design_core::adapter::Adapter;
-        use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-        use domain_driven_design_core::port::{DrivenPort, Port};
+        use crate::download::file::File;
+        use domain_driven_design_application::adapter::Adapter;
+        use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+        use domain_driven_design_application::port::{DrivenPort, Port};
 
         #[derive(Debug)]
         pub(super) struct Downloader;

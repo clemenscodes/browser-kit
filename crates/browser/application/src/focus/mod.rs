@@ -9,10 +9,12 @@ mod selection;
 pub use error::FocusError;
 pub use selection::FocusSelection;
 
-use area::{ElementPresence, FocusArea};
-use domain_driven_design_core::application_service::ApplicationService;
-use domain_driven_design_core::command::SynchronousCommandHandler;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use area::FocusArea;
+use area::element::ElementPresence;
+use browser_core_focus_ring::FocusRing;
+use domain_driven_design_application::application_service::ApplicationService;
+use domain_driven_design_application::command::SynchronousCommandHandler;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use movement::FocusMovement;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -40,14 +42,15 @@ impl<FocusAreaType: FocusArea> SynchronousCommandHandler<FocusMovement>
     fn dispatch_command(&self, focus_movement: FocusMovement) -> Self::Outcome {
         let focus_scope = focus_movement.focus_scope();
         let focus_direction = focus_movement.focus_direction();
-        let focus_ring = self
+        let area_elements = self
             .focus_area
-            .try_read_focus_ring(focus_scope)
+            .try_read_area_elements(focus_scope)
             .map_err(|error| FocusError::FocusArea { error })?;
+        let focus_ring = FocusRing::from(area_elements);
         let ring_element = focus_ring.try_resolve_next_element(focus_direction)?;
         let element_presence = self
             .focus_area
-            .try_focus_ring_element(focus_scope, ring_element)
+            .try_focus_area_element(focus_scope, ring_element.element_index())
             .map_err(|error| FocusError::FocusArea { error })?;
         match element_presence {
             ElementPresence::Presence => Ok(()),
@@ -79,20 +82,16 @@ impl<FocusAreaType: FocusArea> SynchronousCommandHandler<FocusSelection>
 #[cfg(test)]
 mod tests {
     use super::*;
-    use browser_core_focus_ring::FocusRingError;
     use movement::MovementDirection;
 
     mod fixture {
         use super::*;
+        use crate::focus::area::element::{AreaElement, AreaElements, ElementFocus};
         use crate::focus::scope::FocusScope;
         use crate::focus::selector::Selector;
-        use browser_core_focus_ring::FocusRing;
-        use browser_core_focus_ring::element::RingElement;
-        use browser_core_focus_ring::element::focus_presence::FocusPresence;
-        use browser_core_focus_ring::element::tab_index::TabIndex;
-        use domain_driven_design_core::adapter::Adapter;
-        use domain_driven_design_core::layer::InfrastructureLayer;
-        use domain_driven_design_core::port::{DrivenPort, Port};
+        use domain_driven_design_application::adapter::Adapter;
+        use domain_driven_design_application::layer::InfrastructureLayer;
+        use domain_driven_design_application::port::{DrivenPort, Port};
 
         #[derive(Debug)]
         pub(super) struct FocusArea {
@@ -113,25 +112,23 @@ mod tests {
         impl super::FocusArea for FocusArea {
             type FocusAreaError = usize;
 
-            fn try_read_focus_ring(
+            fn try_read_area_elements(
                 &self,
                 focus_scope: &FocusScope,
-            ) -> Result<FocusRing, Self::FocusAreaError> {
+            ) -> Result<AreaElements, Self::FocusAreaError> {
                 match focus_scope.container_selector().text() {
-                    "#container" => Ok(FocusRing::from_iter((0..self.element_count).map(
-                        |element_index| {
-                            let tab_index = TabIndex::from(0);
-                            RingElement::from((element_index, tab_index, FocusPresence::Absence))
-                        },
-                    ))),
+                    "#container" => Ok(AreaElements::from_iter(
+                        (0..self.element_count)
+                            .map(|_| AreaElement::from((0, ElementFocus::Absence))),
+                    )),
                     _ => Err(self.element_count),
                 }
             }
 
-            fn try_focus_ring_element(
+            fn try_focus_area_element(
                 &self,
                 _: &FocusScope,
-                _: RingElement,
+                _: usize,
             ) -> Result<ElementPresence, Self::FocusAreaError> {
                 self.element_presence
             }
@@ -218,8 +215,7 @@ mod tests {
 
         let outcome = focus_service.dispatch_command(focus_movement);
 
-        let error = FocusRingError::ElementAbsence;
-        assert_eq!(outcome, Err(FocusError::FocusRing { error }));
+        assert_eq!(outcome, Err(FocusError::RingElementAbsence));
     }
 
     #[test]

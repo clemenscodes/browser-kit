@@ -12,6 +12,6 @@
 "Maybe Nodes" = "The nodes a selector matches in a container, absent where the container is absent."
 "Maybe Window" = "The window of the browser, absent where a page has none, as in a worker."
 "Node" = "A node of a document, such as an element a selector matches."
-"Resolve Focus Presence" = "To compare an element with the active element of its document."
+"Resolve Element Focus" = "To compare an element with the active element of its document."
 "Select Elements" = "To read the elements of a scope from the document."
 "Window" = "The window of the browser that contains the page."

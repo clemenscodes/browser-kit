@@ -5,10 +5,10 @@ mod error;
 pub use error::DownloaderError;
 
 use browser_application::download::downloader;
-use browser_core_file::File;
-use domain_driven_design_core::adapter::Adapter;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-use domain_driven_design_core::port::{DrivenPort, Port};
+use browser_application::download::file::File;
+use domain_driven_design_application::adapter::Adapter;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+use domain_driven_design_application::port::{DrivenPort, Port};
 use js_sys::Array;
 use wasm_bindgen::{JsCast, JsValue};
 use web_sys::{Blob, BlobPropertyBag, Document, HtmlAnchorElement, Url, Window};
@@ -88,7 +88,7 @@ impl downloader::Downloader for Downloader {
 mod tests {
     use super::*;
     use browser_application::download::downloader::Downloader as DownloaderPort;
-    use browser_core_file::tests::fixture::file_factory;
+    use browser_application::download::file::tests::fixture::file_factory;
     use wasm_bindgen_test::{wasm_bindgen_test, wasm_bindgen_test_configure};
 
     wasm_bindgen_test_configure!(run_in_browser);

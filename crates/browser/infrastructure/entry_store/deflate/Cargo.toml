@@ -15,10 +15,8 @@ workspace = true
 [dependencies]
 base64.workspace = true
 browser_application.workspace = true
-browser_core_entry.workspace = true
-domain_driven_design_core.workspace = true
+domain_driven_design_application.workspace = true
 flate2.workspace = true
 
 [dev-dependencies]
 browser_application = { workspace = true, features = ["fixture"] }
-browser_core_entry = { workspace = true, features = ["fixture"] }

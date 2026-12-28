@@ -4,13 +4,13 @@ mod error;
 
 pub use error::EntryStoreError;
 
+use browser_application::storage::entry::Entry;
+use browser_application::storage::entry::key::EntryKey;
+use browser_application::storage::entry::text::EntryText;
 use browser_application::storage::{StorageError, store};
-use browser_core_entry::Entry;
-use browser_core_entry::key::EntryKey;
-use browser_core_entry::text::EntryText;
-use domain_driven_design_core::adapter::Adapter;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-use domain_driven_design_core::port::{DrivenPort, Port};
+use domain_driven_design_application::adapter::Adapter;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+use domain_driven_design_application::port::{DrivenPort, Port};
 use web_sys::{Storage, Window};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -89,8 +89,8 @@ impl store::EntryStore for EntryStore {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use browser_application::storage::entry::tests::fixture::entry_factory;
     use browser_application::storage::store::EntryStore as EntryStorePort;
-    use browser_core_entry::tests::fixture::entry_factory;
     use wasm_bindgen::{JsCast, JsValue};
     use wasm_bindgen_test::{wasm_bindgen_test, wasm_bindgen_test_configure};
 

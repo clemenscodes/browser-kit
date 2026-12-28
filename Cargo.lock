@@ -22,50 +22,25 @@ checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
 
 [[package]]
 name = "browser_application"
-version = "0.4.1"
+version = "0.5.0"
 dependencies = [
- "browser_core_entry",
- "browser_core_file",
  "browser_core_focus_ring",
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "browser_core_entry"
-version = "0.4.1"
-dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "browser_core_exception"
-version = "0.4.1"
-dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "browser_core_file"
-version = "0.4.1"
-dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "browser_core_focus_ring"
-version = "0.4.1"
+version = "0.5.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "browser_infrastructure_downloader_blob"
-version = "0.4.1"
+version = "0.5.0"
 dependencies = [
  "browser_application",
- "browser_core_exception",
- "browser_core_file",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "js-sys",
  "wasm-bindgen",
  "wasm-bindgen-test",
@@ -74,23 +49,20 @@ dependencies = [
 
 [[package]]
 name = "browser_infrastructure_entry_store_deflate"
-version = "0.4.1"
+version = "0.5.0"
 dependencies = [
  "base64",
  "browser_application",
- "browser_core_entry",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "flate2",
 ]
 
 [[package]]
 name = "browser_infrastructure_entry_store_local_storage"
-version = "0.4.1"
+version = "0.5.0"
 dependencies = [
  "browser_application",
- "browser_core_entry",
- "browser_core_exception",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "wasm-bindgen",
  "wasm-bindgen-test",
  "web-sys",
@@ -98,10 +70,10 @@ dependencies = [
 
 [[package]]
 name = "browser_infrastructure_file_picker_input_element"
-version = "0.4.1"
+version = "0.5.0"
 dependencies = [
  "browser_application",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "js-sys",
  "wasm-bindgen",
  "wasm-bindgen-test",
@@ -110,12 +82,10 @@ dependencies = [
 
 [[package]]
 name = "browser_infrastructure_focus_area_document"
-version = "0.4.1"
+version = "0.5.0"
 dependencies = [
  "browser_application",
- "browser_core_exception",
- "browser_core_focus_ring",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "js-sys",
  "wasm-bindgen",
  "wasm-bindgen-test",
@@ -160,9 +130,9 @@ dependencies = [
 ]
 
 [[package]]
-name = "domain_driven_design_core"
-version = "0.4.0"
-source = "git+https://github.com/clemenscodes/ddd#41c0aa2c884363eff33aede405b8322a3dd67767"
+name = "domain_driven_design_application"
+version = "0.5.0"
+source = "git+https://github.com/clemenscodes/ddd#1a4b6417288a24ff3619f5c4e35027a26b27c392"
 
 [[package]]
 name = "find-msvc-tools"

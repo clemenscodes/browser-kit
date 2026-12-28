@@ -13,17 +13,17 @@ of a framework builds its components on.
 | `browser_infrastructure_file_picker_input_element` | the file picker of an input element |
 | `browser_infrastructure_focus_area_document` | the focus area over the document |
 
-The crates under `crates/browser/core` are the domain, which the application and the adapters build on.
+The crates under `crates/browser/core` are the domain, which only the application names.
 
 ## Usage
 
 ```toml
 [dependencies]
-browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
+browser_application = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.5.0" }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-browser_infrastructure_entry_store_deflate = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
-browser_infrastructure_entry_store_local_storage = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.4.1" }
+browser_infrastructure_entry_store_deflate = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.5.0" }
+browser_infrastructure_entry_store_local_storage = { git = "https://github.com/clemenscodes/browser-kit", tag = "v0.5.0" }
 ```
 
 A program composes a use case from its adapters:

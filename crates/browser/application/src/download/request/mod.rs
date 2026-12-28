@@ -1,8 +1,8 @@
-use browser_core_file::File;
-use browser_core_file::media_type::MediaType;
-use browser_core_file::name::FileName;
-use browser_core_file::text::FileText;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use crate::download::file::File;
+use crate::download::file::media_type::MediaType;
+use crate::download::file::name::FileName;
+use crate::download::file::text::FileText;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct DownloadRequest {

@@ -8,8 +8,6 @@ tags: ['crate', 'browser', 'infrastructure', 'browser_test']
 
 dependsOn:
   - 'browser_application'
-  - 'browser_core_entry'
-  - 'browser_core_exception'
 
 tasks:
   cargo/crate:

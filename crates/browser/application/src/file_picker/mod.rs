@@ -2,7 +2,7 @@ pub mod element_identifier;
 pub mod request;
 pub mod service;
 
-use domain_driven_design_core::port::DrivenPort;
+use domain_driven_design_application::port::DrivenPort;
 use element_identifier::ElementIdentifier;
 
 pub trait FilePicker: DrivenPort {

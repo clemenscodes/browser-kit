@@ -1,19 +1,40 @@
 [languages]
-js-sys = ["of1"]
+base64 = [
+  "base64", "decode", "DecodeError", "encode", "Engine", "engine", "general_purpose", "STANDARD",
+]
+flate2 = [
+  "DeflateDecoder", "DeflateEncoder", "finish", "flate2",
+]
+js-sys = [
+  "Array", "eval", "js_sys", "of1",
+]
+rust = [
+  "alloc", "and", "and_then", "any", "as_bytes", "as_ref", "as_slice", "assert", "assert_eq",
+  "BTreeMap", "cfg", "Clone", "clone", "cloned", "collect", "collections", "contains", "copied",
+  "Copy", "core", "Debug", "Default", "default", "derive", "Display", "enumerate", "Eq", "Err",
+  "feature", "filter", "filter_map", "flat_map", "fmt", "format", "From", "from", "from_iter",
+  "FromIterator", "get", "Hash", "insert", "into_iter", "IntoIterator", "io", "Item", "iter",
+  "len", "map", "map_err", "map_or", "matches", "new", "next", "no_std", "None", "nth", "Ok",
+  "ok_or", "Option", "Ord", "PartialEq", "PartialOrd", "position", "remove", "repeat", "Result",
+  "Self", "Some", "static", "std", "String", "string", "sync", "target_arch", "test",
+  "to_string", "ToString", "transpose", "try_from", "TryFrom", "unwrap", "unwrap_err", "Vec",
+  "vec",
+]
+std = [
+  "ErrorKind", "InvalidInput", "lock", "marker", "Mutex", "PhantomData", "Read",
+  "read_to_string", "Write", "write_all",
+]
+wasm-bindgen = [
+  "as_string", "dyn_into", "JsCast", "JsValue", "NULL", "unchecked_into", "wasm_bindgen",
+]
+wasm-bindgen-test = [
+  "run_in_browser", "wasm_bindgen_test", "wasm_bindgen_test_configure",
+]
 web-sys = [
-  "active_element",
-  "focus",
-  "get_element_by_id",
-  "HtmlAnchorElement",
-  "id",
+  "append_child", "click", "create_element",
+  "create_object_url_with_blob", "get_element_by_id", "get_item", "HtmlAnchorElement",
+  "HtmlInputElement", "id", "item", "length", "local_storage",
   "new_with_str_sequence_and_options",
-  "Node",
-  "NodeList",
-  "remove_item",
-  "revoke_object_url",
-  "set_download",
-  "set_href",
-  "set_type",
-  "tab_index",
-  "value",
+  "query_selector_all", "remove_item", "revoke_object_url", "set_download", "set_href",
+  "set_id", "set_item", "set_type", "set_value", "Url", "value", "web_sys",
 ]

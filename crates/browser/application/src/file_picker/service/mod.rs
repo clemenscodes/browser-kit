@@ -1,8 +1,8 @@
 use crate::file_picker::FilePicker;
 use crate::file_picker::request::FilePickerRequest;
-use domain_driven_design_core::application_service::ApplicationService;
-use domain_driven_design_core::command::SynchronousCommandHandler;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::application_service::ApplicationService;
+use domain_driven_design_application::command::SynchronousCommandHandler;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct FilePickerService<FilePickerType> {
@@ -39,9 +39,9 @@ mod tests {
 
     mod fixture {
         use super::*;
-        use domain_driven_design_core::adapter::Adapter;
-        use domain_driven_design_core::layer::InfrastructureLayer;
-        use domain_driven_design_core::port::{DrivenPort, Port};
+        use domain_driven_design_application::adapter::Adapter;
+        use domain_driven_design_application::layer::InfrastructureLayer;
+        use domain_driven_design_application::port::{DrivenPort, Port};
 
         #[derive(Debug)]
         pub(super) struct FilePicker;

@@ -1,8 +1,8 @@
 pub mod focus_presence;
 pub mod tab_index;
 
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use focus_presence::FocusPresence;
 use tab_index::TabIndex;
 

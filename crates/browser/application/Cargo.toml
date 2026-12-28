@@ -16,7 +16,5 @@ workspace = true
 fixture = []
 
 [dependencies]
-browser_core_entry.workspace = true
-browser_core_file.workspace = true
 browser_core_focus_ring.workspace = true
-domain_driven_design_core.workspace = true
+domain_driven_design_application.workspace = true

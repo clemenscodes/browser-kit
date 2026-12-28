@@ -23,6 +23,6 @@ renders its pages, so the logic of the application is tested without a browser.
 
 ## Approach
 
-The one family is `browser`. Its core contains the entry, the file, the focus ring and the exception, its
+The one family is `browser`. Its core contains the focus ring, the one rule of the family, its
 application the use cases, and its infrastructure one adapter for every port and tool. It has no
 presentation, because its consumers are the programs.

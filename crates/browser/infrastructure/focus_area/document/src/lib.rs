@@ -5,16 +5,14 @@ mod error;
 pub use error::FocusAreaError;
 
 use browser_application::focus::area;
-use browser_application::focus::area::ElementPresence;
+use browser_application::focus::area::element::{
+    AreaElement, AreaElements, ElementFocus, ElementPresence,
+};
 use browser_application::focus::scope::FocusScope;
 use browser_application::focus::selector::Selector;
-use browser_core_focus_ring::FocusRing;
-use browser_core_focus_ring::element::RingElement;
-use browser_core_focus_ring::element::focus_presence::FocusPresence;
-use browser_core_focus_ring::element::tab_index::TabIndex;
-use domain_driven_design_core::adapter::Adapter;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-use domain_driven_design_core::port::{DrivenPort, Port};
+use domain_driven_design_application::adapter::Adapter;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+use domain_driven_design_application::port::{DrivenPort, Port};
 use wasm_bindgen::JsCast;
 use web_sys::{Document, HtmlElement, Window};
 
@@ -91,11 +89,11 @@ impl FocusArea {
             .map_err(FocusAreaError::from)
     }
 
-    fn resolve_focus_presence(&self, html_element: &HtmlElement) -> FocusPresence {
+    fn resolve_element_focus(&self, html_element: &HtmlElement) -> ElementFocus {
         let maybe_active_element = self.document.active_element();
         match maybe_active_element.as_ref() == Some(html_element.as_ref()) {
-            true => FocusPresence::Presence,
-            false => FocusPresence::Absence,
+            true => ElementFocus::Presence,
+            false => ElementFocus::Absence,
         }
     }
 }
@@ -103,25 +101,23 @@ impl FocusArea {
 impl area::FocusArea for FocusArea {
     type FocusAreaError = FocusAreaError;
 
-    fn try_read_focus_ring(
+    fn try_read_area_elements(
         &self,
         focus_scope: &FocusScope,
-    ) -> Result<FocusRing, Self::FocusAreaError> {
-        let ring_element = |(element_index, html_element): (usize, &HtmlElement)| {
-            let tab_index = TabIndex::from(html_element.tab_index());
-            let focus_presence = self.resolve_focus_presence(html_element);
-            RingElement::from((element_index, tab_index, focus_presence))
+    ) -> Result<AreaElements, Self::FocusAreaError> {
+        let area_element = |html_element: &HtmlElement| {
+            let element_focus = self.resolve_element_focus(html_element);
+            AreaElement::from((html_element.tab_index(), element_focus))
         };
         self.try_select_elements(focus_scope)
-            .map(|html_elements| html_elements.iter().enumerate().map(ring_element).collect())
+            .map(|html_elements| html_elements.iter().map(area_element).collect())
     }
 
-    fn try_focus_ring_element(
+    fn try_focus_area_element(
         &self,
         focus_scope: &FocusScope,
-        ring_element: RingElement,
+        element_index: usize,
     ) -> Result<ElementPresence, Self::FocusAreaError> {
-        let element_index = ring_element.element_index();
         self.try_select_elements(focus_scope)
             .map(|html_elements| html_elements.into_iter().nth(element_index))
             .and_then(Self::try_focus_html_element)
@@ -149,7 +145,7 @@ mod tests {
     use super::*;
     use browser_application::focus::movement::{FocusMovement, MovementDirection};
     use browser_application::focus::{FocusError, FocusSelection, FocusService};
-    use domain_driven_design_core::command::SynchronousCommandHandler;
+    use domain_driven_design_application::command::SynchronousCommandHandler;
     use wasm_bindgen_test::{wasm_bindgen_test, wasm_bindgen_test_configure};
 
     wasm_bindgen_test_configure!(run_in_browser);
@@ -230,7 +226,7 @@ mod tests {
 
         let outcome = focus_service.dispatch_command(focus_movement);
 
-        assert!(matches!(outcome, Err(FocusError::FocusRing { .. })));
+        assert!(matches!(outcome, Err(FocusError::RingElementAbsence)));
     }
 
     #[wasm_bindgen_test]

@@ -4,13 +4,13 @@ pub use error::EntryStoreError;
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD;
+use browser_application::storage::entry::Entry;
+use browser_application::storage::entry::key::EntryKey;
+use browser_application::storage::entry::text::EntryText;
 use browser_application::storage::{StorageError, store};
-use browser_core_entry::Entry;
-use browser_core_entry::key::EntryKey;
-use browser_core_entry::text::EntryText;
-use domain_driven_design_core::adapter::Adapter;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-use domain_driven_design_core::port::{DrivenPort, Port};
+use domain_driven_design_application::adapter::Adapter;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+use domain_driven_design_application::port::{DrivenPort, Port};
 use flate2::Compression;
 use flate2::read::DeflateDecoder;
 use flate2::write::DeflateEncoder;
@@ -104,9 +104,9 @@ impl<InnerStore: store::EntryStore> store::EntryStore for EntryStore<InnerStore>
 #[cfg(test)]
 mod tests {
     use super::*;
+    use browser_application::storage::entry::tests::fixture::entry_factory;
     use browser_application::storage::store::EntryStore as EntryStorePort;
     use browser_application::storage::store::tests::fixture;
-    use browser_core_entry::tests::fixture::entry_factory;
 
     mod helper {
         use super::*;

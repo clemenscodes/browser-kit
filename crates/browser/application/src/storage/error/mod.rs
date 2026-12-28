@@ -1,5 +1,5 @@
-use browser_core_entry::key::EntryKey;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use crate::storage::entry::key::EntryKey;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use std::fmt;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]

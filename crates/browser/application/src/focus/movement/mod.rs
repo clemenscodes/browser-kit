@@ -5,7 +5,7 @@ pub use direction::MovementDirection;
 use crate::focus::scope::FocusScope;
 use crate::focus::selector::Selector;
 use browser_core_focus_ring::direction::FocusDirection;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct FocusMovement {

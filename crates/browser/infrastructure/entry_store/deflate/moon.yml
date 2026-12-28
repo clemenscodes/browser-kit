@@ -8,4 +8,3 @@ tags: ['crate', 'browser', 'infrastructure']
 
 dependsOn:
   - 'browser_application'
-  - 'browser_core_entry'

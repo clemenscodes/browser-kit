@@ -1,5 +1,5 @@
-use browser_core_exception::Exception;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
+use browser_application::exception::Exception;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
 use std::fmt;
 use wasm_bindgen::JsValue;
 

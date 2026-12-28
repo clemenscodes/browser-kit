@@ -1,17 +1,19 @@
 use browser_core_focus_ring::FocusRingError;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use std::fmt;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub enum FocusError<FocusAreaError> {
     ElementAbsence,
-    FocusRing { error: FocusRingError },
+    RingElementAbsence,
     FocusArea { error: FocusAreaError },
 }
 
 impl<FocusAreaError> From<FocusRingError> for FocusError<FocusAreaError> {
     fn from(error: FocusRingError) -> Self {
-        Self::FocusRing { error }
+        match error {
+            FocusRingError::ElementAbsence => Self::RingElementAbsence,
+        }
     }
 }
 
@@ -23,7 +25,9 @@ impl<FocusAreaError: fmt::Display> fmt::Display for FocusError<FocusAreaError> {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::ElementAbsence => write!(formatter, "no element matches a selector"),
-            Self::FocusRing { error } => write!(formatter, "{error}"),
+            Self::RingElementAbsence => {
+                write!(formatter, "the ring has no element the tab key reaches")
+            }
             Self::FocusArea { error } => write!(formatter, "the focus failed: {error}"),
         }
     }

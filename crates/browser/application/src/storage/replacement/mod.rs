@@ -1,7 +1,7 @@
-use browser_core_entry::Entry;
-use browser_core_entry::key::EntryKey;
-use browser_core_entry::text::EntryText;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use crate::storage::entry::Entry;
+use crate::storage::entry::key::EntryKey;
+use crate::storage::entry::text::EntryText;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct EntryReplacement {

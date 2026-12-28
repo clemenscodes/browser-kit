@@ -1,25 +1,22 @@
-mod element_presence;
-
-pub use element_presence::ElementPresence;
+pub mod element;
 
 use crate::focus::scope::FocusScope;
 use crate::focus::selector::Selector;
-use browser_core_focus_ring::FocusRing;
-use browser_core_focus_ring::element::RingElement;
-use domain_driven_design_core::port::DrivenPort;
+use domain_driven_design_application::port::DrivenPort;
+use element::{AreaElements, ElementPresence};
 
 pub trait FocusArea: DrivenPort {
     type FocusAreaError;
 
-    fn try_read_focus_ring(
+    fn try_read_area_elements(
         &self,
         focus_scope: &FocusScope,
-    ) -> Result<FocusRing, Self::FocusAreaError>;
+    ) -> Result<AreaElements, Self::FocusAreaError>;
 
-    fn try_focus_ring_element(
+    fn try_focus_area_element(
         &self,
         focus_scope: &FocusScope,
-        ring_element: RingElement,
+        element_index: usize,
     ) -> Result<ElementPresence, Self::FocusAreaError>;
 
     fn try_focus_element(

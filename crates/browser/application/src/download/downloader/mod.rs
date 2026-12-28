@@ -1,5 +1,5 @@
-use browser_core_file::File;
-use domain_driven_design_core::port::DrivenPort;
+use crate::download::file::File;
+use domain_driven_design_application::port::DrivenPort;
 
 pub trait Downloader: DrivenPort {
     type DownloaderError;

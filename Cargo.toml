@@ -2,9 +2,6 @@
 resolver = "3"
 members = [
   "crates/browser/application",
-  "crates/browser/core/entry",
-  "crates/browser/core/exception",
-  "crates/browser/core/file",
   "crates/browser/core/focus_ring",
   "crates/browser/infrastructure/downloader/blob",
   "crates/browser/infrastructure/entry_store/deflate",
@@ -14,7 +11,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.4.1"
+version = "0.5.0"
 edition = "2024"
 publish = false
 license = "MIT"
@@ -28,11 +25,8 @@ unsafe_code = "forbid"
 name = "browser_kit"
 
 [workspace.dependencies]
-domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
+domain_driven_design_application = { git = "https://github.com/clemenscodes/ddd" }
 browser_application = { path = "crates/browser/application" }
-browser_core_entry = { path = "crates/browser/core/entry" }
-browser_core_exception = { path = "crates/browser/core/exception" }
-browser_core_file = { path = "crates/browser/core/file" }
 browser_core_focus_ring = { path = "crates/browser/core/focus_ring" }
 browser_infrastructure_downloader_blob = { path = "crates/browser/infrastructure/downloader/blob" }
 browser_infrastructure_entry_store_deflate = { path = "crates/browser/infrastructure/entry_store/deflate" }

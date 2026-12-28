@@ -14,12 +14,10 @@ workspace = true
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 browser_application.workspace = true
-browser_core_entry.workspace = true
-browser_core_exception.workspace = true
-domain_driven_design_core.workspace = true
+domain_driven_design_application.workspace = true
 wasm-bindgen.workspace = true
 web-sys = { workspace = true, features = ["Storage", "Window"] }
 
 [target.'cfg(target_arch = "wasm32")'.dev-dependencies]
-browser_core_entry = { workspace = true, features = ["fixture"] }
+browser_application = { workspace = true, features = ["fixture"] }
 wasm-bindgen-test.workspace = true

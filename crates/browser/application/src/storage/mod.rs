@@ -1,3 +1,4 @@
+pub mod entry;
 pub mod store;
 
 mod deletion;
@@ -10,10 +11,10 @@ pub use error::StorageError;
 pub use query::EntryQuery;
 pub use replacement::EntryReplacement;
 
-use domain_driven_design_core::application_service::ApplicationService;
-use domain_driven_design_core::command::SynchronousCommandHandler;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::query::SynchronousQueryHandler;
+use domain_driven_design_application::application_service::ApplicationService;
+use domain_driven_design_application::command::SynchronousCommandHandler;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::query::SynchronousQueryHandler;
 use store::EntryStore;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -73,7 +74,7 @@ impl<EntryStoreType: EntryStore> SynchronousCommandHandler<EntryDeletion>
 #[cfg(test)]
 mod tests {
     use super::*;
-    use browser_core_entry::key::EntryKey;
+    use crate::storage::entry::key::EntryKey;
 
     mod fixture {
         use super::*;
