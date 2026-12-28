@@ -17,6 +17,9 @@ renders its pages, so the logic of the application is tested without a browser.
 - A frame with a header, a body and a footer is a contract without a framework.
 - Every error of the browser reaches the caller.
 - Every adapter is tested in a real browser.
+- The coverage of a test in the browser is measured whatever the size of its profile: the environment of
+  `nix/lib/browser_test` ends the browser only after the profile has arrived, and no test of a consumer
+  does anything for it.
 - Every license in the graph of the dependencies is in the list of `deny.toml`.
 - The product ships for `wasm32-unknown-unknown`. Its domain, its application and the adapters without a
   browser also build for `x86_64-unknown-linux-gnu`.

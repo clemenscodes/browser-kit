@@ -4,4 +4,4 @@ id: 'browser_core_focus_ring'
 language: 'rust'
 stack: 'frontend'
 layer: 'library'
-tags: ['crate', 'browser', 'domain']
+tags: ['crate', 'browser', 'domain', 'nostd']
