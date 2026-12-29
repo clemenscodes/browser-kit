@@ -10,7 +10,10 @@
 }:
 let
   testRunner = wasm-bindgen-cli.overrideAttrs (previous: {
-    patches = (previous.patches or [ ]) ++ [ ./synchronous_profile.patch ];
+    patches = (previous.patches or [ ]) ++ [
+      ./no_tests_outcome.patch
+      ./synchronous_profile.patch
+    ];
   });
   capabilities = {
     "goog:chromeOptions" = {

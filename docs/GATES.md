@@ -131,7 +131,8 @@ tasks:
 
 A crate whose tests run in the browser has the tag `browser_test`, which gives its tasks the environment of
 `.moon/tasks/browser_test.yml`: the target `wasm32-unknown-unknown`, the runner of wasm-bindgen, Chromium and
-its driver. The runner ends the tests of a crate after `WASM_BINDGEN_TEST_TIMEOUT` seconds. Its `moon.yml`
+its driver. The runner ends the tests of a crate after `WASM_BINDGEN_TEST_TIMEOUT` seconds. These tasks depend on
+`workspace:browser_environment`, so a change of `nix/lib/browser_test` runs the tests in the browser again. Its `moon.yml`
 names the command of `cargo/crate`, as every end-to-end crate does, and its coverage is measured in the
 browser as well.
 
