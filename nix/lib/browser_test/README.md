@@ -18,4 +18,12 @@ Cargo starts the runner once for every test program with the same filter, and a 
 normal there. A call with the option therefore names its one program, as the arguments
 `--lib -- --no-tests=fail <filter>` do.
 
-A new version of wasm-bindgen needs patches that still apply.
+`connection_queue.patch` corrects the server of the runner, the crate `tiny_http`. Chromium opens several
+connections at once, and the server gives each a thread. Under load it counts a thread as free that
+already has a connection but has not started yet, so the next connection waits until another one closes,
+and the page of the tests loads only after minutes. With the patch the server counts the waiting
+connections as well and starts a thread for each that has none. The patch brings a test with it, which the
+build of the runner runs.
+
+A new version of wasm-bindgen needs patches that still apply. `connection_queue.patch` applies to the
+version of `tiny_http` that `default.nix` names.

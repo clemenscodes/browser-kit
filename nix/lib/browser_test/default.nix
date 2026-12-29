@@ -14,6 +14,18 @@ let
       ./no_tests_outcome.patch
       ./synchronous_profile.patch
     ];
+    postPatch = (previous.postPatch or "") + ''
+      server="$cargoDepsCopy/source-registry-0/tiny_http-0.12.0"
+      chmod --recursive u+w "$server"
+      patch --directory="$server" --strip=1 < ${./connection_queue.patch}
+    '';
+    doCheck = true;
+    checkPhase = ''
+      runHook preCheck
+      rustc --edition 2018 --test "$server/src/util/task_pool.rs" -o "$TMPDIR/task_pool"
+      timeout 20 "$TMPDIR/task_pool"
+      runHook postCheck
+    '';
   });
   capabilities = {
     "goog:chromeOptions" = {
